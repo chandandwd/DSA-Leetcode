@@ -9,18 +9,11 @@
  */
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-       return func(root,p,q);
-    }
-    public TreeNode func(TreeNode root, TreeNode p, TreeNode q){
-        if(root == p || root == q || root == null){
-            return root;
-        }
-        TreeNode l = func(root.left, p,q);
-        TreeNode r = func(root.right, p,q);
+       if(root == null || root == p || root == q) return root;
+       TreeNode left = lowestCommonAncestor(root.left,p,q);
+       TreeNode right = lowestCommonAncestor(root.right, p, q);
+       if(left != null && right != null) return root;
+       return left != null ? left:right;
 
-        if(r!= null && l!=null) return root;
-        else if(r!=null) return r;
-        else if (l!=null) return l;
-        else return null;
     }
 }
